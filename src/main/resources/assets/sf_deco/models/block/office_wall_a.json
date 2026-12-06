@@ -1,0 +1,14 @@
+{
+  "loader": "fusion:model",
+  "type": "connecting",
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end":  "sf_deco:block/office_wall_b",
+    "side": "sf_deco:block/office_wall_a"
+  },
+  "connections": [
+    {
+      "type": "is_same_block"
+    }
+  ]
+}

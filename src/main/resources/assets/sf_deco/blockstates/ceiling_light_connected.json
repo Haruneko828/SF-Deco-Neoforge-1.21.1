@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "facing=north,left=false,right=false": {
+      "model": "sf_deco:block/ceiling_light_connected_single"
+    },
+    "facing=north,left=true,right=false": {
+      "model": "sf_deco:block/ceiling_light_connected_left"
+    },
+    "facing=north,left=false,right=true": {
+      "model": "sf_deco:block/ceiling_light_connected_right"
+    },
+    "facing=north,left=true,right=true": {
+      "model": "sf_deco:block/ceiling_light_connected_mid"
+    },
+
+    "facing=east,left=false,right=false": {
+      "model": "sf_deco:block/ceiling_light_connected_single",
+      "y": 90
+    },
+    "facing=east,left=true,right=false": {
+      "model": "sf_deco:block/ceiling_light_connected_left",
+      "y": 90
+    },
+    "facing=east,left=false,right=true": {
+      "model": "sf_deco:block/ceiling_light_connected_right",
+      "y": 90
+    },
+    "facing=east,left=true,right=true": {
+      "model": "sf_deco:block/ceiling_light_connected_mid",
+      "y": 90
+    },
+
+    "facing=south,left=false,right=false": {
+      "model": "sf_deco:block/ceiling_light_connected_single",
+      "y": 180
+    },
+    "facing=south,left=true,right=false": {
+      "model": "sf_deco:block/ceiling_light_connected_left",
+      "y": 180
+    },
+    "facing=south,left=false,right=true": {
+      "model": "sf_deco:block/ceiling_light_connected_right",
+      "y": 180
+    },
+    "facing=south,left=true,right=true": {
+      "model": "sf_deco:block/ceiling_light_connected_mid",
+      "y": 180
+    },
+
+    "facing=west,left=false,right=false": {
+      "model": "sf_deco:block/ceiling_light_connected_single",
+      "y": 270
+    },
+    "facing=west,left=true,right=false": {
+      "model": "sf_deco:block/ceiling_light_connected_left",
+      "y": 270
+    },
+    "facing=west,left=false,right=true": {
+      "model": "sf_deco:block/ceiling_light_connected_right",
+      "y": 270
+    },
+    "facing=west,left=true,right=true": {
+      "model": "sf_deco:block/ceiling_light_connected_mid",
+      "y": 270
+    }
+  }
+}

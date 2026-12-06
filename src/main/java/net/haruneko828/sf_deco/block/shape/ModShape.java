@@ -11,14 +11,18 @@ import java.util.List;
 import java.util.Map;
 
 public class ModShape {
+    //Map 登録
     private static final Map<ResourceLocation, HorizontalShapeSet> HORIZONTAL_SHAPES = new HashMap<>();
     private static final Map<ResourceLocation, DirectionalShapeSet> DIRECTIONAL_SHAPES = new HashMap<>();
     private static final Map<ResourceLocation, SurfaceMountedShapeSet> SURFACE_MOUNTED_SHAPES = new HashMap<>();
+    private static final Map<ResourceLocation, HorizontalConnectedShapeSet> HORIZONTAL_CONNECTED_SHAPES = new HashMap<>();
+    private static final Map<ResourceLocation, VerticalConnectedShapeSet> VERTICAL_CONNECTED_SHAPES = new HashMap<>();
 
     private ModShape() {
 
     }
 
+    //回転ブロック
     public static void registerHorizontal(ResourceLocation id, VoxelShape north) {
         registerHorizontal(id, north, rotateNorthToEast(north), rotateNorthToSouth(north), rotateNorthToWest(north));
     }
@@ -189,4 +193,82 @@ public class ModShape {
             return wall.get(facing);
         }
     }
+
+    //つながるブロック用
+    public static void registerHorizontalConnected(ResourceLocation id, VoxelShape none, VoxelShape left, VoxelShape right, VoxelShape both) {
+        if (HORIZONTAL_CONNECTED_SHAPES.containsKey(id)) {
+            throw new IllegalArgumentException("Duplicate horizontal connected shape id: " + id);
+        }
+
+        HORIZONTAL_CONNECTED_SHAPES.put(id, new HorizontalConnectedShapeSet(createHorizontalShapeSet(none), createHorizontalShapeSet(left), createHorizontalShapeSet(right), createHorizontalShapeSet(both)));
+    }
+
+    private static HorizontalShapeSet createHorizontalShapeSet(VoxelShape north) {
+        return new HorizontalShapeSet(north, rotateNorthToEast(north), rotateNorthToSouth(north), rotateNorthToWest(north));
+    }
+
+    public static HorizontalConnectedShapeSet getHorizontalConnectedShape(ResourceLocation id) {
+        HorizontalConnectedShapeSet shapes = HORIZONTAL_CONNECTED_SHAPES.get(id);
+
+        if (shapes == null) {
+            throw new IllegalArgumentException("Unknown horizontal connected shape id: " + id);
+        }
+        return shapes;
+    }
+
+    public record HorizontalConnectedShapeSet(HorizontalShapeSet none, HorizontalShapeSet left, HorizontalShapeSet right, HorizontalShapeSet both) {
+        public VoxelShape get(boolean leftConnected, boolean rightConnected, Direction facing) {
+            HorizontalShapeSet selected;
+            if (leftConnected && rightConnected) {
+                selected = both;
+            }
+            else if (leftConnected) {
+                selected = left;
+            }
+            else if (rightConnected) {
+                selected = right;
+            }
+            else {
+                selected = none;
+            }
+            return selected.get(facing);
+        }
+    }
+
+    public static void registerVerticalConnected(ResourceLocation id, VoxelShape none, VoxelShape up, VoxelShape down, VoxelShape both) {
+        VerticalConnectedShapeSet shapes = new VerticalConnectedShapeSet(createVerticalConnectedHorizontalSet(none), createVerticalConnectedHorizontalSet(up), createVerticalConnectedHorizontalSet(down), createVerticalConnectedHorizontalSet(both));
+        if (VERTICAL_CONNECTED_SHAPES.putIfAbsent(id, shapes) != null) {
+            throw new IllegalArgumentException("Duplicate vertical connected shape id: " + id);
+        }
+    }
+
+    public static VerticalConnectedShapeSet getVerticalConnectedShape(ResourceLocation id) {
+        VerticalConnectedShapeSet shapes = VERTICAL_CONNECTED_SHAPES.get(id);
+        if (shapes == null) {
+            throw new IllegalArgumentException("Unknown vertical connected shape id: " + id);
+        }
+        return shapes;
+    }
+
+    private static HorizontalShapeSet createVerticalConnectedHorizontalSet(VoxelShape north) {
+        return new HorizontalShapeSet(north, rotateNorthToEast(north), rotateNorthToSouth(north), rotateNorthToWest(north));
+    }
+
+    public record VerticalConnectedShapeSet(HorizontalShapeSet none, HorizontalShapeSet up, HorizontalShapeSet down, HorizontalShapeSet both) {
+        public VoxelShape get(boolean upConnected, boolean downConnected, Direction facing) {
+            HorizontalShapeSet selected;
+            if (upConnected && downConnected) {
+                selected = both;
+            } else if (upConnected) {
+                selected = up;
+            } else if (downConnected) {
+                selected = down;
+            } else {
+                selected = none;
+            }
+            return selected.get(facing);
+        }
+    }
+
+
 }

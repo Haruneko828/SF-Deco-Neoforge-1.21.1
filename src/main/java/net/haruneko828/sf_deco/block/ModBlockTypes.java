@@ -29,6 +29,20 @@ public class ModBlockTypes {
                     -> new DirectionalPropBlock(properties, shapeId)
             )));
 
+    public static final DeferredHolder<MapCodec<? extends Block>, MapCodec<HorizontalConnectedBlock>> HORIZONTAL_CONNECTED = BLOCK_TYPE.register("horizontal_connected",
+            () -> RecordCodecBuilder.mapCodec(instance -> instance.group(
+                    ResourceLocation.CODEC.fieldOf("shape").forGetter(HorizontalConnectedBlock::getShapeId),
+                    BlockBehaviour.propertiesCodec()).apply(instance, (shapeId, properties)
+                    -> new HorizontalConnectedBlock(properties, shapeId)
+            )));
+
+    public static final DeferredHolder<MapCodec<? extends Block>, MapCodec<VerticalConnectedBlock>> VERTICAL_CONNECTED = BLOCK_TYPE.register("vertical_connected",
+            () -> RecordCodecBuilder.mapCodec(instance -> instance.group(
+                    ResourceLocation.CODEC.fieldOf("shape").forGetter(VerticalConnectedBlock::getShapeId),
+                    BlockBehaviour.propertiesCodec()).apply(instance, (shapeId, properties)
+                    -> new VerticalConnectedBlock(properties, shapeId)
+            )));
+
     public static final DeferredHolder<MapCodec<? extends Block>,MapCodec<SurfaceMountedPropBlock>> SURFACE_MOUNTED_PROP = BLOCK_TYPE.register("surface_mounted_prop",
             () -> SurfaceMountedPropBlock.CODEC);
 

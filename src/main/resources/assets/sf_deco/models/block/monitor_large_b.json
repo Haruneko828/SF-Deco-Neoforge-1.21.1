@@ -1,0 +1,6 @@
+{
+  "parent": "sf_deco:block/monitor_large",
+  "textures": {
+    "1": "sf_deco:block/monitor_screen_b"
+  }
+}

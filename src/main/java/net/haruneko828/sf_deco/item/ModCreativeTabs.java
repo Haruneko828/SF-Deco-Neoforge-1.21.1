@@ -45,20 +45,25 @@ public class ModCreativeTabs {
     public static final Supplier<CreativeModeTab> SF_BLOCKS_TAB = CREATIVE_MODE_TAB.register("sf_blocks_tab",
             () -> CreativeModeTab.builder()
                     .withTabsBefore(ResourceLocation.fromNamespaceAndPath(SF_Deco.MOD_ID, "sf_base_blocks_tab"))
-                    .icon(() -> new ItemStack(ModBlocks.CONCRETE_WALL_A.get()))
+                    .icon(() -> new ItemStack(ModBlocks.FACTORY_METAL_FLOOR_A_CTM_A.get()))
                     .title(Component.translatable("creativetab.sf_deco.sf_blocks"))
                     .displayItems((parameters, output) -> {
 
                         output.accept(ModBlocks.FACTORY_METAL_FLOOR_A_CTM_A);
                         output.accept(ModBlocks.FACTORY_METAL_FLOOR_A_CTM_B);
+                        output.accept(ModBlocks.FACTORY_METAL_FLOOR_A_CTM_C);
                         output.accept(ModBlocks.FACTORY_METAL_FLOOR_A);
+                        output.accept(ModBlocks.OFFICE_WALL_A);
+                        output.accept(ModBlocks.OFFICE_CEILING_A);
+                        output.accept(ModBlocks.OFFICE_CEILING_B);
+                        output.accept(ModBlocks.CARPET_A);
 
                     }).build());
 
     public static final Supplier<CreativeModeTab> SF_PROPS_TAB = CREATIVE_MODE_TAB.register("sf_props_tab",
             () -> CreativeModeTab.builder()
                     .withTabsBefore(ResourceLocation.fromNamespaceAndPath(SF_Deco.MOD_ID, "sf_blocks_tab"))
-                    .icon(() -> new ItemStack(ModBlocks.ELECTRIC_BOX_A.get()))
+                    .icon(() -> new ItemStack(ModBlocks.PC_MONITOR_A.get()))
                     .title(Component.translatable("creativetab.sf_deco.sf_props"))
                     .displayItems((parameters, output) -> {
 
@@ -72,13 +77,22 @@ public class ModCreativeTabs {
                         output.accept(ModBlocks.WALL_VENT);
                         output.accept(ModBlocks.MODERN_LIGHT_A);
                         output.accept(ModBlocks.MODERN_LIGHT_B);
+                        output.accept(ModBlocks.CEILING_LIGHT_CONNECTED);
+                        output.accept(ModBlocks.MODERN_SOFA_B_WHITE);
                         output.accept(ModBlocks.WATER_COOLER);
                         output.accept(ModBlocks.OFFICE_CHAIR_A_WHITE);
                         output.accept(ModBlocks.OFFICE_CHAIR_A_BLACK);
+                        output.accept(ModBlocks.OFFICE_FILE_CABINET);
+                        output.accept(ModBlocks.PC_MONITOR_A);
+                        output.accept(ModBlocks.PC_MONITOR_B);
+                        output.accept(ModBlocks.OFFICE_PRINTER);
                         output.accept(ModBlocks.OFFICE_PLANT_A);
                         output.accept(ModBlocks.OFFICE_PLANT_B);
                         output.accept(ModBlocks.OFFICE_PLANT_C);
                         output.accept(ModBlocks.OFFICE_PLANT_D);
+                        output.accept(ModBlocks.MONITOR_LARGE_A);
+                        output.accept(ModBlocks.MONITOR_LARGE_B);
+                        output.accept(ModBlocks.MONITOR_LARGE_WARNING);
 
                     }).build());
 
